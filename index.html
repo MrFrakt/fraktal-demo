@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/fraktal-demo/8c62b3c4d823/" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fraktal HMI — live demo</title>
+    <meta name="description" content="The real Fraktal HMI, running its built-in simulated plant in your browser." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/fraktal-demo/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/fraktal-demo/demo.css" />
+  </head>
+  <body>
+    <div id="flutter-host">
+      <p class="loading">Loading the Fraktal HMI (about 5 MB)…</p>
+    </div>
+    <footer class="bar">
+      <span class="what">Fraktal HMI · live demo · a simulated plant running in your browser. Your changes stay on this device.</span>
+      <span class="links">
+        <button id="reset" type="button">Reset demo</button>
+        <a href="/fraktal-demo/source">Source code (AGPL-3.0)</a>
+        <a href="https://fraktalautomation.com/">fraktalautomation.com</a>
+      </span>
+    </footer>
+    <noscript><p class="loading">The live demo needs JavaScript.</p></noscript>
+    <script src="/fraktal-demo/seed.js"></script>
+    <script src="flutter_bootstrap.js" async></script>
+  </body>
+</html>

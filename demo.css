@@ -1,0 +1,102 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #10232f;
+  color: #ffffff;
+  font: 400 14px/1.5 system-ui, 'Segoe UI', sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+#flutter-host {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.loading {
+  margin: 0;
+  padding: 2rem;
+  color: #a9bcc8;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.35rem 0.9rem;
+  background: #0a1720;
+  border-top: 1px solid rgb(101 222 210 / 0.2);
+  color: #a9bcc8;
+  font-size: 12px;
+}
+
+.links {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.bar a,
+.bar button {
+  color: #65ded2;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.bar a:hover,
+.bar button:hover {
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #65ded2;
+  outline-offset: 2px;
+}
+
+/* source.html */
+.source {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  overflow: auto;
+}
+
+.source h1 {
+  font-size: 1.8rem;
+  margin: 0 0 1rem;
+}
+
+.source h2 {
+  font-size: 1.15rem;
+  margin: 2rem 0 0.5rem;
+}
+
+.source p,
+.source li {
+  color: #d1dde5;
+}
+
+.source a {
+  color: #65ded2;
+}
+
+.source pre {
+  overflow: auto;
+  padding: 1rem;
+  background: #0a1720;
+  border: 1px solid rgb(101 222 210 / 0.2);
+  border-radius: 0.5rem;
+  font: 12px/1.5 ui-monospace, Consolas, monospace;
+}

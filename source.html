@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Source code of the Fraktal HMI demo</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main class="source">
+      <h1>Source code of this demo</h1>
+      <p>
+        The live demo is the Fraktal HMI, licensed under the
+        <a href="https://spdx.org/licenses/AGPL-3.0-only.html">GNU Affero General Public License, version 3 only</a>.
+        Its Corresponding Source is the Fraktal repository at the exact revision below. You may copy, modify and redistribute it under the same licence.
+      </p>
+
+      <h2>1. The program</h2>
+      <ul>
+        <li>Repository: <a href="https://github.com/MrFrakt/Fraktal">https://github.com/MrFrakt/Fraktal</a></li>
+        <li>Revision: <a href="https://github.com/MrFrakt/Fraktal/commit/94701a8322eba00318e1b660e11b34d3d5055e74"><code>94701a8322eba00318e1b660e11b34d3d5055e74</code></a></li>
+        <li>Folder: <a href="https://github.com/MrFrakt/Fraktal/tree/94701a8322eba00318e1b660e11b34d3d5055e74/FraktalCore/HMI"><code>FraktalCore/HMI</code></a></li>
+        <li>Download: <a href="https://github.com/MrFrakt/Fraktal/archive/94701a8322eba00318e1b660e11b34d3d5055e74.zip">the whole repository at this revision (.zip)</a></li>
+        <li>Licence and notices: <a href="https://github.com/MrFrakt/Fraktal/blob/94701a8322eba00318e1b660e11b34d3d5055e74/LICENSING.md">LICENSING.md</a>, <a href="https://github.com/MrFrakt/Fraktal/blob/94701a8322eba00318e1b660e11b34d3d5055e74/LICENSE">LICENSE</a>, <a href="https://github.com/MrFrakt/Fraktal/blob/94701a8322eba00318e1b660e11b34d3d5055e74/NOTICE">NOTICE</a></li>
+      </ul>
+
+      <h2>2. The deployment patch</h2>
+      
+      <p>None: the demo is built from the revision above as it is.</p>
+
+      <h2>3. How it was built and served</h2>
+      <p>From <code>FraktalCore/HMI</code>, with the Flutter SDK the repository pins:</p>
+      <pre>flutter build web --release --base-href=/fraktal-demo/ --no-web-resources-cdn --no-wasm-dry-run</pre>
+      <p>
+        The page around the app adds three files of its own, readable as served: <a href="index.html">index.html</a>
+        (the notice bar), <a href="seed.js">seed.js</a> (selects the built-in simulation for a first-time visitor,
+        in this browser's local storage, and the Reset button), and the last lines of
+        <a href="8c62b3c4d823/flutter_bootstrap.js">flutter_bootstrap.js</a> (starts the app above the notice bar).
+      </p>
+
+      <h2>4. Where your data goes</h2>
+      <p>
+        Nowhere. The demo is the HMI's integrated simulation: the plant runs in your browser, and any settings,
+        logins or changes are kept in this browser's local storage only. No other visitor sees them.
+      </p>
+
+      <p><a href="./">Back to the live demo</a> · <a href="https://fraktalautomation.com/">fraktalautomation.com</a></p>
+    </main>
+  </body>
+</html>
