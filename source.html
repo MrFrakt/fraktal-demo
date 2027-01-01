@@ -20,10 +20,10 @@
       <h2>1. The program</h2>
       <ul>
         <li>Repository: <a href="https://github.com/MrFrakt/Fraktal">https://github.com/MrFrakt/Fraktal</a></li>
-        <li>Revision: <a href="https://github.com/MrFrakt/Fraktal/commit/332522c3f1ce7c5c3341a22e261c37cb3551cf68"><code>332522c3f1ce7c5c3341a22e261c37cb3551cf68</code></a></li>
-        <li>Folder: <a href="https://github.com/MrFrakt/Fraktal/tree/332522c3f1ce7c5c3341a22e261c37cb3551cf68/FraktalCore/HMI"><code>FraktalCore/HMI</code></a></li>
-        <li>Download: <a href="https://github.com/MrFrakt/Fraktal/archive/332522c3f1ce7c5c3341a22e261c37cb3551cf68.zip">the whole repository at this revision (.zip)</a></li>
-        <li>Licence and notices: <a href="https://github.com/MrFrakt/Fraktal/blob/332522c3f1ce7c5c3341a22e261c37cb3551cf68/LICENSING.md">LICENSING.md</a>, <a href="https://github.com/MrFrakt/Fraktal/blob/332522c3f1ce7c5c3341a22e261c37cb3551cf68/LICENSE">LICENSE</a>, <a href="https://github.com/MrFrakt/Fraktal/blob/332522c3f1ce7c5c3341a22e261c37cb3551cf68/NOTICE">NOTICE</a></li>
+        <li>Revision: <a href="https://github.com/MrFrakt/Fraktal/commit/8bcc103d9fb58ed810d147cf9453c3dc595b14f4"><code>8bcc103d9fb58ed810d147cf9453c3dc595b14f4</code></a></li>
+        <li>Folder: <a href="https://github.com/MrFrakt/Fraktal/tree/8bcc103d9fb58ed810d147cf9453c3dc595b14f4/FraktalCore/HMI"><code>FraktalCore/HMI</code></a></li>
+        <li>Download: <a href="https://github.com/MrFrakt/Fraktal/archive/8bcc103d9fb58ed810d147cf9453c3dc595b14f4.zip">the whole repository at this revision (.zip)</a></li>
+        <li>Licence and notices: <a href="https://github.com/MrFrakt/Fraktal/blob/8bcc103d9fb58ed810d147cf9453c3dc595b14f4/LICENSING.md">LICENSING.md</a>, <a href="https://github.com/MrFrakt/Fraktal/blob/8bcc103d9fb58ed810d147cf9453c3dc595b14f4/LICENSE">LICENSE</a>, <a href="https://github.com/MrFrakt/Fraktal/blob/8bcc103d9fb58ed810d147cf9453c3dc595b14f4/NOTICE">NOTICE</a></li>
       </ul>
 
       <h2>2. The deployment patch</h2>
@@ -32,15 +32,17 @@
 
       <h2>3. How it was built and served</h2>
       <p>From <code>FraktalCore/HMI</code>, with the Flutter SDK the repository pins:</p>
-      <pre>flutter build web --release --base-href=/fraktal-demo/ --no-web-resources-cdn --no-wasm-dry-run</pre>
+      <pre>flutter build web --release --base-href=/fraktal-demo/ --no-web-resources-cdn --no-wasm-dry-run --dart-define=fraktal.simulationOnly=true</pre>
       <p>
         The page around the app adds three files of its own, readable as served: <a href="index.html">index.html</a>
         (the notice bar), <a href="seed.js">seed.js</a> (selects the built-in simulation for a first-time visitor,
         in this browser's local storage, and the Reset button), and the last lines of
-        <a href="96fdde385dbc/flutter_bootstrap.js">flutter_bootstrap.js</a> (starts the app above the notice bar).
+        <a href="8b5658905294/flutter_bootstrap.js">flutter_bootstrap.js</a> (starts the app above the notice bar).
       </p>
 
-      <h2>4. Where your data goes</h2>
+      <h2>4. Line viewer</h2>
+      <p>Download the <a href="8b5658905294/viewer-source.zip">viewer source and build instructions</a>, including the Three.js license. The <a href="8b5658905294/line.js">demo controls</a> and <a href="demo.css">stylesheet</a> are readable as served.</p>
+      <h2>5. Where your data goes</h2>
       <p>
         Nowhere. The demo is the HMI's integrated simulation: the plant runs in your browser, and any settings,
         logins or changes are kept in this browser's local storage only. No other visitor sees them.

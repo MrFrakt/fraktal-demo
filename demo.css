@@ -4,7 +4,10 @@ body {
   margin: 0;
   background: #10232f;
   color: #ffffff;
-  font: 400 14px/1.5 system-ui, 'Segoe UI', sans-serif;
+  font:
+    400 14px/1.5 system-ui,
+    "Segoe UI",
+    sans-serif;
 }
 
 body {
@@ -98,5 +101,195 @@ body {
   background: #0a1720;
   border: 1px solid rgb(101 222 210 / 0.2);
   border-radius: 0.5rem;
-  font: 12px/1.5 ui-monospace, Consolas, monospace;
+  font:
+    12px/1.5 ui-monospace,
+    Consolas,
+    monospace;
+}
+
+[hidden] {
+  display: none !important;
+}
+header,
+nav,
+#scenarios,
+.presets,
+#receipts {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+header,
+#scenarios,
+#notice {
+  padding: 0.5rem 1rem;
+  background: #0a1720;
+  border-bottom: 1px solid #264152;
+}
+header strong {
+  letter-spacing: 0.08em;
+  margin-right: 1rem;
+}
+header strong span,
+small,
+#queue {
+  color: #83e4da;
+}
+header output {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+button,
+input {
+  font: inherit;
+  border-radius: 0.36rem;
+  border: 1px solid #446378;
+  background: #142e40;
+  color: white;
+  cursor: pointer;
+  padding: 0.45rem 0.8rem;
+}
+button:hover {
+  border-color: #75dfd4;
+}
+button[aria-pressed="true"] {
+  background: #72e4d4;
+  color: #0a1720;
+  border-color: #72e4d4;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+#notice {
+  color: #ffd694;
+}
+#flutter-host.behind {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+#line,
+#mes {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+}
+#plant {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.presets,
+#operation,
+#render-state {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 96%;
+  width: max-content;
+  justify-content: center;
+  text-align: center;
+}
+.presets {
+  top: 1rem;
+}
+#render-state {
+  top: 46%;
+  background: #0a1720;
+}
+#operation {
+  bottom: 1rem;
+  background: #071825ed;
+  border-radius: 0.45rem;
+  padding: 0.55rem 1rem;
+  box-sizing: border-box;
+  color: #b9ede7;
+}
+#mes {
+  overflow: auto;
+  padding: 0 4vw 1rem;
+}
+#mes h1 {
+  font-size: 1.55rem;
+}
+small {
+  font-size: 1rem;
+  margin-left: 1rem;
+  font-weight: 400;
+}
+#receipts {
+  margin-bottom: 1rem;
+}
+#filter {
+  cursor: text;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid #345063;
+  white-space: nowrap;
+}
+th {
+  background: #1c3d4e;
+}
+td:nth-child(5) {
+  white-space: normal;
+  min-width: 16rem;
+}
+td:nth-child(4) {
+  color: #80edd8;
+}
+.nok td:nth-child(4) {
+  color: #ffac91;
+}
+@media (max-width: 740px) {
+  header strong,
+  .what {
+    display: none;
+  }
+  header,
+  nav,
+  #scenarios {
+    gap: 0.26rem;
+  }
+  header,
+  #scenarios {
+    padding: 0.31rem;
+  }
+  header output {
+    order: 3;
+    flex-basis: 100%;
+    font-size: 0.78rem;
+  }
+  button {
+    padding: 0.41rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  #tools {
+    margin-left: auto;
+  }
+  .links {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .presets {
+    top: 0.4rem;
+  }
+  #operation {
+    font-size: 0.76rem;
+  }
 }

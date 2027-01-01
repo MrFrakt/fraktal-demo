@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <base href="/fraktal-demo/96fdde385dbc/" />
+    <base href="/fraktal-demo/8b5658905294/" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,9 +13,36 @@
     <link rel="stylesheet" href="/fraktal-demo/demo.css" />
   </head>
   <body>
+    <header><strong>FRAKTAL <span>/ SIM</span></strong>
+      <nav aria-label="Demo views"><button data-view="hmi" aria-pressed="true">HMI</button><button data-view="line">3D line</button><button data-view="mes">MES trace</button></nav>
+      <output id="counts">Starting simulation…</output>
+      <button id="tools" aria-expanded="false" aria-controls="scenarios">Scenarios</button>
+    </header>
+    <div id="scenarios" hidden>
+      <button data-command="A3">A3 · 3 screws</button><button data-command="B4">B4 · 4 screws</button>
+      <button data-command="miss">RFID retry</button><button data-command="reject">Vision reject</button>
+      <button data-command="ack">Lose MES receipt</button>
+      <button data-command="offline" id="network">Disconnect MES</button>
+      <button data-command="jam">Jam clamp</button><button data-command="clear">Clear obstruction</button>
+      <button data-command="reset">Reset alarm</button><button data-command="start">Start 1000</button>
+    </div>
+    <div role="status" id="notice" hidden></div>
     <div id="flutter-host">
       <p class="loading">Loading the Fraktal HMI (about 5 MB)…</p>
     </div>
+    <section id="line" hidden>
+      <canvas aria-label="Automatic line. Drag to orbit, scroll to zoom." id="plant"></canvas>
+      <div class="presets"><button data-focus="Line" aria-pressed="true">Line</button><button data-focus="800">800 · Assembly</button><button data-focus="900">900 · Screws</button><button data-focus="1000">1000 · Leak</button><button data-focus="Return">Return</button></div>
+      <span id="render-state"></span><div id="operation"></div>
+    </section>
+    <section id="mes" hidden>
+      <h1>Part history <small>Simulated MES</small></h1>
+      <div id="receipts"></div>
+      <label>Serial, carrier or station <input id="filter" type="search" placeholder="C07 or 900.WP1"></label>
+      <button id="reset-filter">All results</button>
+      <p id="queue"></p>
+      <div class="scroll"><table><thead><tr><th>UTC</th><th>Part / RFID</th><th>Work position</th><th>Result</th><th>Measurements</th><th>Order / lot / rev.</th></tr></thead><tbody></tbody></table></div>
+    </section>
     <footer class="bar">
       <span class="what">Fraktal HMI · live demo · a simulated plant running in your browser. Your changes stay on this device.</span>
       <span class="links">
@@ -26,6 +53,7 @@
     </footer>
     <noscript><p class="loading">The live demo needs JavaScript.</p></noscript>
     <script src="/fraktal-demo/seed.js"></script>
+    <script src="line.js"></script>
     <script src="flutter_bootstrap.js" async></script>
   </body>
 </html>
